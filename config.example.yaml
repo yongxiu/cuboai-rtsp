@@ -1,0 +1,29 @@
+rtsp:
+  listen: ":8554"
+  # Optional UDP RTP/RTCP ports. Leave empty for RTSP-over-TCP interleaved (recommended for Scrypted).
+  # udp_rtp_address: ":8000"
+  # udp_rtcp_address: ":8001"
+  # Optional RTSP Basic Auth:
+  # username: "cubo"
+  # password: "changeme"
+  verbose: false
+  verbose_interval: "10s"
+
+cameras:
+  - name: "nursery"
+    # Run `cuboai-rtsp login -out config.yaml` to populate these automatically from your CuboAI account:
+    uid: "YOUR_20CHAR_LICENSE_ID"
+    account: "admin@YOUR_ACCOUNT"
+    password: "YOUR_DEV_ADMIN_PWD"
+    camera_ip: "192.168.1.50"
+
+    # On-demand connects to the camera only when Scrypted / a viewer pulls RTSP,
+    # and disconnects after idle_timeout once all clients leave.
+    # Set always_on: true if you want the TUTK session kept warm 24/7.
+    always_on: false
+    idle_timeout: "15s"
+
+    # Recommended defaults:
+    clean_gop: true       # Drop incomplete AUs until next clean IDR (no grey frames)
+    audio: true           # Interleaved 16 kHz mono AAC-LC audio passthrough
+    backchannel: true     # ONVIF two-way audio backchannel (AAC-LC 16 kHz mono)

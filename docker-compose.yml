@@ -1,0 +1,11 @@
+services:
+  cuboai-rtsp:
+    build: .
+    container_name: cuboai-rtsp
+    restart: unless-stopped
+    # Host networking allows direct LAN UDP reachability to the CuboAI camera
+    # and exposes RTSP on port 8554 directly on the Raspberry Pi.
+    network_mode: host
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+    command: ["serve", "-config", "/config/config.yaml"]

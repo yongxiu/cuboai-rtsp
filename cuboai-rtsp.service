@@ -1,0 +1,16 @@
+[Unit]
+Description=CuboAI Direct TUTK-to-RTSP Bridge (Go)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cuboai-rtsp serve -config /etc/cuboai-rtsp/config.yaml
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadOnlyPaths=/etc/cuboai-rtsp
+
+[Install]
+WantedBy=multi-user.target
